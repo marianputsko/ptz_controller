@@ -266,15 +266,22 @@ body:not(.three) #ip2Box,body:not(.three) .c3{display:none}
 .go.sure small{font-weight:500;font-size:11px;letter-spacing:0;opacity:.9}
 .go[disabled]{opacity:.45}
 #recWin .note{font-size:12px;color:var(--dim);margin-top:2px}
+.cam .bat{position:absolute;right:12px;top:30px;display:none;align-items:center;gap:5px;font:600 12px/1 system-ui,sans-serif;color:#C9D1D9;text-shadow:0 1px 3px #000c;font-variant-numeric:tabular-nums;pointer-events:none}
+.cam .bat.on{display:flex}
+.cam .bat b{position:relative;width:20px;height:10px;border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
+.cam .bat b:after{content:'';position:absolute;right:-4px;top:2px;width:2px;height:3px;background:currentColor;border-radius:0 1px 1px 0}
+.cam .bat b i{position:absolute;left:1px;top:1px;bottom:1px;background:currentColor;border-radius:1px}
+.cam .bat.low{color:#FF6A62}.cam .bat.mid{color:#F5AE3D}.cam .bat.chg{color:#3FB950}
+.rrow .bt{font-weight:500;font-size:13px;color:var(--dim);margin-left:4px}.rrow .bt.low{color:#FF6A62}.rrow .bt.chg{color:#3FB950}
 body.three .cam .rec{font-size:11px;padding:2px 8px 2px 6px}
 @media (max-height:560px){#recBtn{min-width:76px;padding:0 10px;font-size:12px}.rrow .go{min-width:118px;height:48px}}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="cam active" data-i="0"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="1">Kamera 1</div><div class="rec"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
-  <div class="cam" data-i="1"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="2">Kamera 2</div><div class="rec"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
-  <div class="cam" data-i="2"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="3">Kamera 3</div><div class="rec"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
+  <div class="cam active" data-i="0"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="1">Kamera 1</div><div class="rec"></div><div class="bat"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
+  <div class="cam" data-i="1"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="2">Kamera 2</div><div class="rec"></div><div class="bat"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
+  <div class="cam" data-i="2"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="3">Kamera 3</div><div class="rec"></div><div class="bat"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
   <div id="panel" class="l0">
     <div id="liveBan" role="status"></div>
     <div id="ctl" class="col">
@@ -391,7 +398,7 @@ const NCAM=cfg.three?3:2;document.body.classList.toggle('three',cfg.three);docum
 if(!cfg.three)$('.cam[data-i="2"]').remove();
 // ---------- language (SK / EN) ----------
 const I18N={
- sk:{recTitle:'Nahrávanie na kartu v kamere',recPgm:'PROGRAM',recPvw:'NÁHĽAD',recNote:'Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.',recOn:'Nahráva · {n}',recReady:'Pripravená',recNoConn:'Kamera neodpovedá',recNoCard:'V kamere nie je karta',recNoCardShort:'Bez karty',recFull:'Karta je plná',recPrep:'Karta sa pripravuje…',recCardErr:'Chyba karty – skontroluj ju v kamere',recCardErrShort:'Chyba karty',recInsert:'Vlož microSD kartu do kamery',recFree:'microSD · {n} voľných z {t}',recLeft:'~{n} nahrávania',recSure:'stlač znova = ukončiť',recStarted:'Kamera {n}: nahrávanie spustené',recStopped:'Kamera {n}: nahrávanie ukončené',recFail:'Kamera {n}: príkaz na nahrávanie zlyhal',cam:'Kamera {n}',toButtons:'Prepnúť na tlačidlá',toJoy:'Prepnúť na joystick',tabCtl:'Ovládanie',tabImg:'Obraz',settings:'Nastavenia',
+ sk:{recTitle:'Nahrávanie na kartu v kamere',recPgm:'PROGRAM',recPvw:'NÁHĽAD',recBat:'batéria {n}',recNote:'Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.',recOn:'Nahráva · {n}',recReady:'Pripravená',recNoConn:'Kamera neodpovedá',recNoCard:'V kamere nie je karta',recNoCardShort:'Bez karty',recFull:'Karta je plná',recPrep:'Karta sa pripravuje…',recCardErr:'Chyba karty – skontroluj ju v kamere',recCardErrShort:'Chyba karty',recInsert:'Vlož microSD kartu do kamery',recFree:'microSD · {n} voľných z {t}',recLeft:'~{n} nahrávania',recSure:'stlač znova = ukončiť',recStarted:'Kamera {n}: nahrávanie spustené',recStopped:'Kamera {n}: nahrávanie ukončené',recFail:'Kamera {n}: príkaz na nahrávanie zlyhal',cam:'Kamera {n}',toButtons:'Prepnúť na tlačidlá',toJoy:'Prepnúť na joystick',tabCtl:'Ovládanie',tabImg:'Obraz',settings:'Nastavenia',
   presets:'Presety',presetsHint:'podrž pre uloženie',exposure:'Expozícia',aeAuto:'Auto',aeMan:'Manuál',tbPgm:'● KAMERA JE LIVE',tbPvw:'KAMERA V NÁHĽADE',gp:'Gamepad',gpOn:'Používam gamepad',gpNone:'🎮 gamepad nepripojený – stlač naň ľubovoľné tlačidlo',gpHelp:'A B X Y = presety · ľavá palička = pohyb · LT / RT alebo pravá palička ↑ ↓ = zoom · pravá palička ← → = rýchlosť · podrž A B X Y = uložiť preset · LB / RB = kamera · D-pad ← → = expozícia − / + · D-pad ↑ = AF-C, ↓ = MF · klik pravou paličkou = AF-S',upd:'Aktualizácie',updOn:'Kontrolovať aktualizácie (raz denne, len upozorní)',updCur:'Používaš verziu {n}',updNew:'Nová verzia {n}',updSkipped:'Verzia {n} preskočená',updNone:'Máš najnovšiu verziu',updChecking:'Overujem…',updOffline:'Nedá sa overiť, bez internetu?',updOff:'Kontrola je vypnutá',updNow:'Skontrolovať teraz',updGo:'Aktualizovať',updSkip:'Preskočiť túto verziu',updBridge:'Aktualizuj PTZ Bridge na počítači, z ktorého je ovládač otvorený.',updDl:'Sťahujem aktualizáciu… {n}',updPerm:'Povoľ inštaláciu aplikácií pre PTZ OBSBOT Controller, vráť sa a ťukni znova na Aktualizovať.',updConfirm:'Potvrď aktualizáciu v okne Androidu.',updErr:'Aktualizácia zlyhala: {n}',
   tracking:'Sledovanie',trk1:'1 osoba',trkG:'Skupina',trkOff:'Vypnúť sledovanie',focus:'Ostrenie',fOne:'Zaostriť',fOneTitle:'Zaostriť raz a podržať',
   near:'− Blízko',far:'Ďaleko +',afOnce:'AF jednorazovo',speed:'Rýchlosť pohybu a zoomu',wb:'Vyváženie bielej',warmer:'Teplejšie −100K',cooler:'Studenšie +100K',
@@ -410,7 +417,7 @@ const I18N={
   rCamDown:'Kamera {n} neodpovedá',rCamDownD:'Na {p} nikto neodpovedá. Skontroluj napájanie, kábel a IP adresu.',rCamOk:'Kamera {n} pripojená',rCamOkD:'{p} · obraz {f} fps',
   rCamNoVid:'Kamera {n}: ovládanie ide, obraz nie',rCamNoVidCodec:'Tento prehliadač nevie zobraziť obraz (H.265).',rCamNoVidSecure:'Prehliadač púšťa dekodér videa len na zabezpečenej adrese. Na tomto počítači otvor http://localhost:8080.',rCamNoVidAndroid:'Chrome púšťa dekodér videa len na zabezpečenej adrese. Otvor chrome://flags/#unsafely-treat-insecure-origin-as-secure, vlož {n}, zapni Enabled a daj Relaunch.',
   rCamNoVidBusy:'Kamera púšťa náhľad len jednému zariadeniu – zatvor jej Web UI alebo iný tablet.',rCamNoApi:'Kamera {n}: obraz ide, ovládanie nie',rCamNoApiD:'Ovládanie na {p} neodpovedá.',rCamConn:'Kamera {n}: pripájam…',allOk:'Všetko pripojené'},
- en:{recTitle:'Recording to the camera card',recPgm:'PROGRAM',recPvw:'PREVIEW',recNote:'Records to the microSD card inside the camera. To stop: press STOP, then press it again to confirm.',recOn:'Recording · {n}',recReady:'Ready',recNoConn:'Camera not responding',recNoCard:'No card in the camera',recNoCardShort:'No card',recFull:'Card is full',recPrep:'Card is getting ready…',recCardErr:'Card error – check it in the camera',recCardErrShort:'Card error',recInsert:'Insert a microSD card into the camera',recFree:'microSD · {n} free of {t}',recLeft:'~{n} of recording',recSure:'press again = stop',recStarted:'Camera {n}: recording started',recStopped:'Camera {n}: recording stopped',recFail:'Camera {n}: recording command failed',cam:'Camera {n}',toButtons:'Switch to buttons',toJoy:'Switch to joystick',tabCtl:'Control',tabImg:'Image',settings:'Settings',
+ en:{recTitle:'Recording to the camera card',recPgm:'PROGRAM',recPvw:'PREVIEW',recBat:'battery {n}',recNote:'Records to the microSD card inside the camera. To stop: press STOP, then press it again to confirm.',recOn:'Recording · {n}',recReady:'Ready',recNoConn:'Camera not responding',recNoCard:'No card in the camera',recNoCardShort:'No card',recFull:'Card is full',recPrep:'Card is getting ready…',recCardErr:'Card error – check it in the camera',recCardErrShort:'Card error',recInsert:'Insert a microSD card into the camera',recFree:'microSD · {n} free of {t}',recLeft:'~{n} of recording',recSure:'press again = stop',recStarted:'Camera {n}: recording started',recStopped:'Camera {n}: recording stopped',recFail:'Camera {n}: recording command failed',cam:'Camera {n}',toButtons:'Switch to buttons',toJoy:'Switch to joystick',tabCtl:'Control',tabImg:'Image',settings:'Settings',
   presets:'Presets',presetsHint:'hold to save',exposure:'Exposure',aeAuto:'Auto',aeMan:'Manual',tbPgm:'● CAMERA IS LIVE',tbPvw:'CAMERA IN PREVIEW',gp:'Gamepad',gpOn:'Use a gamepad',gpNone:'🎮 no gamepad – press any button on it',gpHelp:'A B X Y = presets · left stick = pan/tilt · LT / RT or right stick ↑ ↓ = zoom · right stick ← → = speed · hold A B X Y = save preset · LB / RB = camera · D-pad ← → = exposure − / + · D-pad ↑ = AF-C, ↓ = MF · right stick click = AF-S',upd:'Updates',updOn:'Check for updates (once a day, notify only)',updCur:'You have version {n}',updNew:'New version {n}',updSkipped:'Version {n} skipped',updNone:'You are up to date',updChecking:'Checking…',updOffline:'Cannot check, no internet?',updOff:'Checking is off',updNow:'Check now',updGo:'Update',updSkip:'Skip this version',updBridge:'Update PTZ Bridge on the computer this controller is opened from.',updDl:'Downloading update… {n}',updPerm:'Allow PTZ OBSBOT Controller to install apps, come back and tap Update again.',updConfirm:'Confirm the update in the Android dialog.',updErr:'Update failed: {n}',
   tracking:'Tracking',trk1:'1 person',trkG:'Group',trkOff:'Stop tracking',focus:'Focus',fOne:'Focus once',fOneTitle:'Focus once and hold',
   near:'− Near',far:'Far +',afOnce:'AF once',speed:'Pan, tilt & zoom speed',wb:'White balance',warmer:'Warmer −100K',cooler:'Cooler +100K',
@@ -571,7 +578,7 @@ function recConnect(i){
   ws.onmessage=e=>{if(typeof e.data!=='string')return;let j;try{j=JSON.parse(e.data)}catch(x){return}
     s.live=true;s.last=Date.now();
     if('rec' in j){s.rec=!!j.rec;s.t=+j.rec_time||0;s.tAt=Date.now()}
-    if(j.sdcard)s.sd=j.sdcard;
+    if(j.sdcard)s.sd=j.sdcard;if(j.device_status)s.dev=j.device_status;
     recRender()};
   ws.onclose=()=>{s.live=false;recRender();s.retry=setTimeout(()=>recConnect(i),3000)};
   ws.onerror=()=>{try{ws.close()}catch(x){}};
@@ -590,12 +597,16 @@ function recCard(s){const st=s.sd?+s.sd.status:-1;
 }
 function fmtBytes(kb){const b=kb*1000;return b>=1e12?(b/1e12).toFixed(2).replace(/\.?0+$/,'')+' TB':Math.round(b/1e9)+' GB'}
 function fmtDur(sec){const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60;return h?h+' h'+(m?' '+m+' min':''):m+' min'}
+function batInfo(s){const d=s.dev;if(!s.live||!d||d.is_battery_online===false||d.battery_cap==null)return null;
+  const v=Math.max(0,Math.min(100,+d.battery_cap)),chg=!!d.is_charge;return{v,chg,cls:chg?'chg':v<=15?'low':v<=30?'mid':''}}
 function recRender(){
   let any=false;
   recSt.forEach((s,i)=>{const el=camEls[i];if(!el)return;const r=el.querySelector('.rec');let cls='rec',html='';
     if(s.live&&s.rec){any=true;cls='rec on';html='<i></i>REC '+recTime(s)}
     else if(s.live){const c=recCard(s);if(!c.ok&&c.short){cls='rec warn';html='⚠ '+c.short}}
-    if(r.className!==cls)r.className=cls;if(r.innerHTML!==html)r.innerHTML=html});
+    if(r.className!==cls)r.className=cls;if(r.innerHTML!==html)r.innerHTML=html;
+    const bEl=el.querySelector('.bat'),bi=batInfo(s);const bc=bi?'bat on '+bi.cls:'bat',bh=bi?`${bi.chg?'⚡':''}${bi.v} %<b><i style="width:calc(${bi.v}% - 2px)"></i></b>`:'';
+    if(bEl.className!==bc)bEl.className=bc;if(bEl.innerHTML!==bh)bEl.innerHTML=bh});
   const b=$('#recBtn');b.classList.toggle('recon',any);b.classList.toggle('off',!any&&!recSt.some(s=>s.live));
   if($('#recWin').classList.contains('on'))recRows();
 }
@@ -612,7 +623,8 @@ function recRows(){
         btn=s.sure>Date.now()?`<button class="go sure" data-i="${i}">■ STOP<small>${tr('recSure')}</small></button>`:`<button class="go stop" data-i="${i}"${s.busy?' disabled':''}>■ STOP</button>`}
       else{stt=c.ok?`<div class="stt">${tr('recReady')}</div>`:`<div class="stt warn">⚠ ${c.msg}</div>`;
         btn=`<button class="go rec" data-i="${i}"${!c.ok||s.busy?' disabled':''}><i></i>REC</button>`}}
-    return `<div class="rrow${i===active?' act':''}"><div class="nm">${tr('cam',{n:i+1})}${chip}</div>${stt}<div class="sd">${sd}</div>${btn}</div>`}).join('');
+    const bi=batInfo(s);const bt=bi?`<span class="bt ${bi.cls}">${tr('recBat',{n:(bi.chg?'⚡':'')+bi.v+' %'})}</span>`:'';
+    return `<div class="rrow${i===active?' act':''}"><div class="nm">${tr('cam',{n:i+1})}${chip}${bt}</div>${stt}<div class="sd">${sd}</div>${btn}</div>`}).join('');
   const box=$('#rrows');if(box.dataset.h!==rows){box.innerHTML=rows;box.dataset.h=rows}
 }
 async function recSend(i,on){const s=recSt[i];s.busy=true;recRows();
