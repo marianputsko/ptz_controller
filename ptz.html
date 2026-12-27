@@ -229,13 +229,52 @@ body:not(.three) #ip2Box,body:not(.three) .c3{display:none}
   #pad{gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- REC: nahrávanie na kartu v kamere ---- */
+.tabwrap{display:flex;gap:8px;align-items:stretch;flex:0 0 auto}.tabwrap .tabs{flex:1;min-width:0}
+#recBtn{flex:0 0 auto;min-width:92px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border-radius:12px;background:#14181D;border:1px solid #262D35;box-shadow:none;font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--ink)}
+#recBtn i{width:10px;height:10px;border-radius:50%;background:#FF3A30;flex:0 0 10px}
+#recBtn.off i{background:#59626C}
+#recBtn.recon{background:#3A1517;border-color:#FF3A30;color:#fff}
+#recBtn.recon i,.cam .rec.on i,.rrow .stt.on i{animation:recb 1s steps(1) infinite}
+@keyframes recb{50%{opacity:.15}}
+.cam .rec{position:absolute;left:50%;transform:translateX(-50%);top:10px;display:none;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:7px;font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.04em;background:#000b;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.cam.pvw .rec,.cam.pgm .rec{top:calc(var(--tf,15px) + 6px)}
+.cam .rec.on,.cam .rec.warn{display:flex}
+.cam .rec.on i{width:9px;height:9px;border-radius:50%;background:#FF3A30}
+.cam .rec.warn{color:#F5AE3D;font-weight:600}
+#recWin{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
+#recWin.on{display:flex}
+#recWin .bx{background:#1A1F25;border:1px solid #2E363F;border-radius:18px;padding:18px 20px;width:min(640px,100%);max-height:100%;overflow:auto;box-shadow:0 20px 60px #000c;color:var(--ink)}
+#recWin .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+#recWin h3{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
+#recWin h3 i{width:12px;height:12px;border-radius:50%;background:#FF3A30}
+#recWin .x{flex:0 0 40px;width:40px;height:40px;padding:0;font-size:18px}
+.rrow{display:grid;grid-template-columns:1fr auto;gap:5px 16px;align-items:center;background:#14181D;border:1px solid #262D35;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rrow.act{border-color:#4A5563}
+.rrow .nm{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.rrow .chip{font-size:11px;font-weight:800;letter-spacing:.05em;padding:2px 8px;border-radius:999px;color:#fff}
+.rrow .stt{font-size:14px;color:var(--dim);display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.rrow .stt.on{color:#FF6A62;font-weight:700}.rrow .stt.on i{width:9px;height:9px;border-radius:50%;background:#FF3A30}
+.rrow .stt.warn{color:#F5AE3D;font-weight:600}
+.rrow .sd{grid-column:1;font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rrow .bar{flex:0 0 120px;height:6px;border-radius:3px;background:#2B333C;overflow:hidden}.rrow .bar b{display:block;height:100%;background:#7E8996}
+.rrow .go{grid-column:2;grid-row:1 / span 3;min-width:140px;height:56px;font-size:15px;font-weight:800;letter-spacing:.05em;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px}
+.go.rec i{width:12px;height:12px;border-radius:50%;background:#FF3A30}
+.go.stop{background:#3A1517;border-color:#FF3A30;color:#fff}
+.go.sure{background:#C62A22;border-color:#FF6A62;color:#fff;font-size:13px;line-height:1.2;flex-direction:column;gap:1px}
+.go.sure small{font-weight:500;font-size:11px;letter-spacing:0;opacity:.9}
+.go[disabled]{opacity:.45}
+#recWin .note{font-size:12px;color:var(--dim);margin-top:2px}
+body.three .cam .rec{font-size:11px;padding:2px 8px 2px 6px}
+@media (max-height:560px){#recBtn{min-width:76px;padding:0 10px;font-size:12px}.rrow .go{min-width:118px;height:48px}}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="cam active" data-i="0"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="1">Kamera 1</div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
-  <div class="cam" data-i="1"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="2">Kamera 2</div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
-  <div class="cam" data-i="2"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="3">Kamera 3</div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
+  <div class="cam active" data-i="0"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="1">Kamera 1</div><div class="rec"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
+  <div class="cam" data-i="1"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="2">Kamera 2</div><div class="rec"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
+  <div class="cam" data-i="2"><canvas></canvas><canvas class="zebra" width="256" height="144"></canvas><div class="tally"></div><div class="lbl" data-i18n="cam" data-n="3">Kamera 3</div><div class="rec"></div><canvas class="hist" width="300" height="112"></canvas><div class="tb"></div><div class="st">–</div><i class="cl"></i><i class="cr"></i></div>
   <div id="panel" class="l0">
     <div id="liveBan" role="status"></div>
     <div id="ctl" class="col">
@@ -254,7 +293,7 @@ body:not(.three) #ip2Box,body:not(.three) .c3{display:none}
     </div>
     <div id="mid">
       <div class="lcol">
-        <div class="row tabs"><button class="tab on" data-t="ptz" data-i18n="tabCtl">Ovládanie</button><button class="tab" data-t="img" data-i18n="tabImg">Obraz</button><button id="setBtn" data-i18n-title="settings" aria-label="Nastavenia" title="Nastavenia">⚙︎</button></div>
+        <div class="tabwrap"><button id="recBtn" class="off" type="button"><i></i>REC</button><div class="row tabs"><button class="tab on" data-t="ptz" data-i18n="tabCtl">Ovládanie</button><button class="tab" data-t="img" data-i18n="tabImg">Obraz</button><button id="setBtn" data-i18n-title="settings" aria-label="Nastavenia" title="Nastavenia">⚙︎</button></div></div>
         <div class="tp" data-t="ptz">
           <div class="sec"><span data-i18n="presets">Presety</span> <span id="gpName" hidden></span><span data-i18n="presetsHint" id="preHint">podrž pre uloženie</span></div>
           <div class="gw"><div class="grid3">
@@ -283,6 +322,7 @@ body:not(.three) #ip2Box,body:not(.three) .c3{display:none}
     </div>
   </div>
 </div>
+<div id="recWin"><div class="bx"><div class="hd"><h3><i></i><span data-i18n="recTitle">Nahrávanie na kartu v kamere</span></h3><button class="x" id="recX" type="button" aria-label="Zavrieť">✕</button></div><div id="rrows"></div><div class="note" data-i18n="recNote">Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.</div></div></div>
 <div id="settings"><div class="box">
   <div class="shead"><h2 data-i18n="settings">Nastavenia</h2>
     <div class="row" id="langRow" role="group" aria-label="Jazyk / Language"><button type="button" data-l="sk">SK</button><button type="button" data-l="en">EN</button></div></div>
@@ -351,7 +391,7 @@ const NCAM=cfg.three?3:2;document.body.classList.toggle('three',cfg.three);docum
 if(!cfg.three)$('.cam[data-i="2"]').remove();
 // ---------- language (SK / EN) ----------
 const I18N={
- sk:{cam:'Kamera {n}',toButtons:'Prepnúť na tlačidlá',toJoy:'Prepnúť na joystick',tabCtl:'Ovládanie',tabImg:'Obraz',settings:'Nastavenia',
+ sk:{recTitle:'Nahrávanie na kartu v kamere',recPgm:'PROGRAM',recPvw:'NÁHĽAD',recNote:'Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.',recOn:'Nahráva · {n}',recReady:'Pripravená',recNoConn:'Kamera neodpovedá',recNoCard:'V kamere nie je karta',recNoCardShort:'Bez karty',recFull:'Karta je plná',recPrep:'Karta sa pripravuje…',recCardErr:'Chyba karty – skontroluj ju v kamere',recCardErrShort:'Chyba karty',recInsert:'Vlož microSD kartu do kamery',recFree:'microSD · {n} voľných z {t}',recLeft:'~{n} nahrávania',recSure:'stlač znova = ukončiť',recStarted:'Kamera {n}: nahrávanie spustené',recStopped:'Kamera {n}: nahrávanie ukončené',recFail:'Kamera {n}: príkaz na nahrávanie zlyhal',cam:'Kamera {n}',toButtons:'Prepnúť na tlačidlá',toJoy:'Prepnúť na joystick',tabCtl:'Ovládanie',tabImg:'Obraz',settings:'Nastavenia',
   presets:'Presety',presetsHint:'podrž pre uloženie',exposure:'Expozícia',aeAuto:'Auto',aeMan:'Manuál',tbPgm:'● KAMERA JE LIVE',tbPvw:'KAMERA V NÁHĽADE',gp:'Gamepad',gpOn:'Používam gamepad',gpNone:'🎮 gamepad nepripojený – stlač naň ľubovoľné tlačidlo',gpHelp:'A B X Y = presety · ľavá palička = pohyb · LT / RT alebo pravá palička ↑ ↓ = zoom · pravá palička ← → = rýchlosť · podrž A B X Y = uložiť preset · LB / RB = kamera · D-pad ← → = expozícia − / + · D-pad ↑ = AF-C, ↓ = MF · klik pravou paličkou = AF-S',upd:'Aktualizácie',updOn:'Kontrolovať aktualizácie (raz denne, len upozorní)',updCur:'Používaš verziu {n}',updNew:'Nová verzia {n}',updSkipped:'Verzia {n} preskočená',updNone:'Máš najnovšiu verziu',updChecking:'Overujem…',updOffline:'Nedá sa overiť, bez internetu?',updOff:'Kontrola je vypnutá',updNow:'Skontrolovať teraz',updGo:'Aktualizovať',updSkip:'Preskočiť túto verziu',updBridge:'Aktualizuj PTZ Bridge na počítači, z ktorého je ovládač otvorený.',updDl:'Sťahujem aktualizáciu… {n}',updPerm:'Povoľ inštaláciu aplikácií pre PTZ OBSBOT Controller, vráť sa a ťukni znova na Aktualizovať.',updConfirm:'Potvrď aktualizáciu v okne Androidu.',updErr:'Aktualizácia zlyhala: {n}',
   tracking:'Sledovanie',trk1:'1 osoba',trkG:'Skupina',trkOff:'Vypnúť sledovanie',focus:'Ostrenie',fOne:'Zaostriť',fOneTitle:'Zaostriť raz a podržať',
   near:'− Blízko',far:'Ďaleko +',afOnce:'AF jednorazovo',speed:'Rýchlosť pohybu a zoomu',wb:'Vyváženie bielej',warmer:'Teplejšie −100K',cooler:'Studenšie +100K',
@@ -370,7 +410,7 @@ const I18N={
   rCamDown:'Kamera {n} neodpovedá',rCamDownD:'Na {p} nikto neodpovedá. Skontroluj napájanie, kábel a IP adresu.',rCamOk:'Kamera {n} pripojená',rCamOkD:'{p} · obraz {f} fps',
   rCamNoVid:'Kamera {n}: ovládanie ide, obraz nie',rCamNoVidCodec:'Tento prehliadač nevie zobraziť obraz (H.265).',rCamNoVidSecure:'Prehliadač púšťa dekodér videa len na zabezpečenej adrese. Na tomto počítači otvor http://localhost:8080.',rCamNoVidAndroid:'Chrome púšťa dekodér videa len na zabezpečenej adrese. Otvor chrome://flags/#unsafely-treat-insecure-origin-as-secure, vlož {n}, zapni Enabled a daj Relaunch.',
   rCamNoVidBusy:'Kamera púšťa náhľad len jednému zariadeniu – zatvor jej Web UI alebo iný tablet.',rCamNoApi:'Kamera {n}: obraz ide, ovládanie nie',rCamNoApiD:'Ovládanie na {p} neodpovedá.',rCamConn:'Kamera {n}: pripájam…',allOk:'Všetko pripojené'},
- en:{cam:'Camera {n}',toButtons:'Switch to buttons',toJoy:'Switch to joystick',tabCtl:'Control',tabImg:'Image',settings:'Settings',
+ en:{recTitle:'Recording to the camera card',recPgm:'PROGRAM',recPvw:'PREVIEW',recNote:'Records to the microSD card inside the camera. To stop: press STOP, then press it again to confirm.',recOn:'Recording · {n}',recReady:'Ready',recNoConn:'Camera not responding',recNoCard:'No card in the camera',recNoCardShort:'No card',recFull:'Card is full',recPrep:'Card is getting ready…',recCardErr:'Card error – check it in the camera',recCardErrShort:'Card error',recInsert:'Insert a microSD card into the camera',recFree:'microSD · {n} free of {t}',recLeft:'~{n} of recording',recSure:'press again = stop',recStarted:'Camera {n}: recording started',recStopped:'Camera {n}: recording stopped',recFail:'Camera {n}: recording command failed',cam:'Camera {n}',toButtons:'Switch to buttons',toJoy:'Switch to joystick',tabCtl:'Control',tabImg:'Image',settings:'Settings',
   presets:'Presets',presetsHint:'hold to save',exposure:'Exposure',aeAuto:'Auto',aeMan:'Manual',tbPgm:'● CAMERA IS LIVE',tbPvw:'CAMERA IN PREVIEW',gp:'Gamepad',gpOn:'Use a gamepad',gpNone:'🎮 no gamepad – press any button on it',gpHelp:'A B X Y = presets · left stick = pan/tilt · LT / RT or right stick ↑ ↓ = zoom · right stick ← → = speed · hold A B X Y = save preset · LB / RB = camera · D-pad ← → = exposure − / + · D-pad ↑ = AF-C, ↓ = MF · right stick click = AF-S',upd:'Updates',updOn:'Check for updates (once a day, notify only)',updCur:'You have version {n}',updNew:'New version {n}',updSkipped:'Version {n} skipped',updNone:'You are up to date',updChecking:'Checking…',updOffline:'Cannot check, no internet?',updOff:'Checking is off',updNow:'Check now',updGo:'Update',updSkip:'Skip this version',updBridge:'Update PTZ Bridge on the computer this controller is opened from.',updDl:'Downloading update… {n}',updPerm:'Allow PTZ OBSBOT Controller to install apps, come back and tap Update again.',updConfirm:'Confirm the update in the Android dialog.',updErr:'Update failed: {n}',
   tracking:'Tracking',trk1:'1 person',trkG:'Group',trkOff:'Stop tracking',focus:'Focus',fOne:'Focus once',fOneTitle:'Focus once and hold',
   near:'− Near',far:'Far +',afOnce:'AF once',speed:'Pan, tilt & zoom speed',wb:'White balance',warmer:'Warmer −100K',cooler:'Cooler +100K',
@@ -517,6 +557,75 @@ function setActive(i){
   $('#panel').className='l'+i+(i===0?' first':'')+(i===camEls.length-1?' last':'');if(typeof renderGuard==='function')renderGuard();updateZoomLabel();renderImg();loadImg(i);renderPresets();
 }
 camEls.forEach((el,i)=>el.addEventListener('click',()=>setActive(i)));
+
+
+// ---------- REC: nahrávanie na kartu v kamere (status cez ws://IP/ws/, ovládanie PUT record/control) ----------
+const SD={NONE:0,PREP:1,OK:2,FULL:3,INIT:6};
+const recSt=Array.from({length:NCAM},()=>({ws:null,live:false,last:0,rec:false,t:0,tAt:0,sd:null,sure:0,busy:false,retry:null}));
+function recConnect(i){
+  const s=recSt[i];clearTimeout(s.retry);
+  if(s.ws){s.ws.onclose=null;s.ws.onerror=null;try{s.ws.close()}catch(e){}}
+  const ip=cfg.ips[i];if(!ip){s.live=false;return}
+  let ws;try{ws=new WebSocket(`ws://${ip}/ws/`)}catch(e){s.retry=setTimeout(()=>recConnect(i),5000);return}
+  s.ws=ws;
+  ws.onmessage=e=>{if(typeof e.data!=='string')return;let j;try{j=JSON.parse(e.data)}catch(x){return}
+    s.live=true;s.last=Date.now();
+    if('rec' in j){s.rec=!!j.rec;s.t=+j.rec_time||0;s.tAt=Date.now()}
+    if(j.sdcard)s.sd=j.sdcard;
+    recRender()};
+  ws.onclose=()=>{s.live=false;recRender();s.retry=setTimeout(()=>recConnect(i),3000)};
+  ws.onerror=()=>{try{ws.close()}catch(x){}};
+}
+function recConnectAll(){for(let i=0;i<NCAM;i++)recConnect(i)}
+setInterval(()=>{recSt.forEach((s,i)=>{if(s.live&&Date.now()-s.last>6000){s.live=false;recConnect(i)}});recRender()},1000);
+function recTime(s){const sec=Math.max(0,Math.floor(s.t+(s.rec&&s.tAt?(Date.now()-s.tAt)/1000:0)));
+  const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60,x=sec%60;return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':')}
+function recCard(s){const st=s.sd?+s.sd.status:-1;
+  if(st===SD.OK)return{ok:true};
+  if(st===SD.NONE)return{msg:tr('recNoCard'),short:tr('recNoCardShort'),hint:tr('recInsert')};
+  if(st===SD.FULL)return{msg:tr('recFull'),short:tr('recFull')};
+  if(st===SD.PREP||st===SD.INIT)return{msg:tr('recPrep'),short:tr('recPrep')};
+  if(st<0)return{msg:'',short:''};
+  return{msg:tr('recCardErr'),short:tr('recCardErrShort')};
+}
+function fmtBytes(kb){const b=kb*1000;return b>=1e12?(b/1e12).toFixed(2).replace(/\.?0+$/,'')+' TB':Math.round(b/1e9)+' GB'}
+function fmtDur(sec){const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60;return h?h+' h'+(m?' '+m+' min':''):m+' min'}
+function recRender(){
+  let any=false;
+  recSt.forEach((s,i)=>{const el=camEls[i];if(!el)return;const r=el.querySelector('.rec');let cls='rec',html='';
+    if(s.live&&s.rec){any=true;cls='rec on';html='<i></i>REC '+recTime(s)}
+    else if(s.live){const c=recCard(s);if(!c.ok&&c.short){cls='rec warn';html='⚠ '+c.short}}
+    if(r.className!==cls)r.className=cls;if(r.innerHTML!==html)r.innerHTML=html});
+  const b=$('#recBtn');b.classList.toggle('recon',any);b.classList.toggle('off',!any&&!recSt.some(s=>s.live));
+  if($('#recWin').classList.contains('on'))recRows();
+}
+function recRows(){
+  const rows=recSt.map((s,i)=>{const el=camEls[i];
+    const chip=el.classList.contains('pgm')?`<span class="chip" style="background:var(--pgm-solid)">${tr('recPgm')}</span>`:el.classList.contains('pvw')?`<span class="chip" style="background:var(--pvw-solid)">${tr('recPvw')}</span>`:'';
+    let stt,sd='',btn;
+    if(!s.live){stt=`<div class="stt warn">${tr('recNoConn')}</div>`;btn=`<button class="go rec" data-i="${i}" disabled><i></i>REC</button>`}
+    else{const c=recCard(s);
+      if(s.sd&&+s.sd.total>0){const used=Math.round((1-s.sd.available/s.sd.total)*100);
+        sd=tr('recFree',{n:fmtBytes(+s.sd.available),t:fmtBytes(+s.sd.total)})+(s.sd.avail_time>0?' · '+tr('recLeft',{n:fmtDur(+s.sd.avail_time)}):'')+`<span class="bar"><b style="width:${used}%"></b></span>`}
+      else if(c.hint)sd=c.hint;
+      if(s.rec){stt=`<div class="stt on"><i></i>${tr('recOn',{n:recTime(s)})}</div>`;
+        btn=s.sure>Date.now()?`<button class="go sure" data-i="${i}">■ STOP<small>${tr('recSure')}</small></button>`:`<button class="go stop" data-i="${i}"${s.busy?' disabled':''}>■ STOP</button>`}
+      else{stt=c.ok?`<div class="stt">${tr('recReady')}</div>`:`<div class="stt warn">⚠ ${c.msg}</div>`;
+        btn=`<button class="go rec" data-i="${i}"${!c.ok||s.busy?' disabled':''}><i></i>REC</button>`}}
+    return `<div class="rrow${i===active?' act':''}"><div class="nm">${tr('cam',{n:i+1})}${chip}</div>${stt}<div class="sd">${sd}</div>${btn}</div>`}).join('');
+  const box=$('#rrows');if(box.dataset.h!==rows){box.innerHTML=rows;box.dataset.h=rows}
+}
+async function recSend(i,on){const s=recSt[i];s.busy=true;recRows();
+  try{const r=await fetch(`http://${cfg.ips[i]}/camera/sdk/record/control`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({recording:on?'on':'off'})});
+    if(!r.ok)throw new Error(r.status);log(tr(on?'recStarted':'recStopped',{n:i+1}))}
+  catch(e){log(tr('recFail',{n:i+1})+' ('+e.message+')')}
+  finally{setTimeout(()=>{s.busy=false;recRender()},1200)}}
+$('#rrows').addEventListener('click',e=>{const b=e.target.closest('button.go');if(!b||b.disabled)return;const i=+b.dataset.i,s=recSt[i];
+  if(!s.rec){recSend(i,true);return}
+  if(s.sure>Date.now()){s.sure=0;recSend(i,false)}else{s.sure=Date.now()+3000;recRows();setTimeout(recRows,3100)}});
+$('#recBtn').onclick=()=>{$('#recWin').classList.add('on');recRows()};
+$('#recX').onclick=()=>{$('#recWin').classList.remove('on');recSt.forEach(s=>s.sure=0)};
+$('#recWin').addEventListener('click',e=>{if(e.target.id==='recWin')$('#recX').click()});
 
 // speed
 const sp=$('#speed');sp.value=cfg.speed;const sv=$('#sv');sv.textContent=sp.value;
@@ -818,7 +927,7 @@ $('#saveSet').onclick=async()=>{
   if(!SAME)cfg.tally.bridge=normBridge($('#tUrl').value);
   cfg.tally.mode=setMode;if(setMode!=='none')cfg.tally.inputs=[0,1,2].map(i=>+$('#tIn'+i).value||i+1);store.set('tally',cfg.tally);
   if(threeNew!==cfg.three){store.set('three',threeNew);location.reload();return}
-  $('#settings').style.display='none';views.forEach(v=>v.connect());(SAME?Promise.resolve():detectBridge()).then(startTally)};
+  $('#settings').style.display='none';views.forEach(v=>v.connect());recConnectAll();(SAME?Promise.resolve():detectBridge()).then(startTally)};
 
 // start
 (async()=>{
@@ -828,7 +937,7 @@ $('#saveSet').onclick=async()=>{
   await detectBridge();
   if(EMB&&BRIDGE.switcher){cfg.tally.mode=BRIDGE.switcher.type;store.set('tally',cfg.tally)}
   else if(BRIDGE&&cfg.tally.mode==='none'&&BRIDGE.switcher&&BRIDGE.switcher.type!=='none'){cfg.tally.mode=BRIDGE.switcher.type;store.set('tally',cfg.tally)}
-  views.forEach(v=>v.connect());setActive(0);startTally();views.forEach((_,i)=>pingCam(i));renderStatus();
+  views.forEach(v=>v.connect());recConnectAll();setActive(0);startTally();views.forEach((_,i)=>pingCam(i));renderStatus();
 })();
 
 // ---- updates: check GitHub once a day, only notify; never changes anything on its own ----
