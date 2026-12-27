@@ -273,6 +273,16 @@ body:not(.three) #ip2Box,body:not(.three) .c3{display:none}
 .cam .bat b i{position:absolute;left:1px;top:1px;bottom:1px;background:currentColor;border-radius:1px}
 .cam .bat.low{color:#FF6A62}.cam .bat.mid{color:#F5AE3D}.cam .bat.chg{color:#3FB950}
 .rrow .bt{font-weight:500;font-size:13px;color:var(--dim);margin-left:4px}.rrow .bt.low{color:#FF6A62}.rrow .bt.chg{color:#3FB950}
+.preT{display:inline-flex;align-items:baseline;gap:10px}
+#preReset{all:unset;cursor:pointer;font-size:11px;color:var(--dim);opacity:.55;padding:2px 4px;margin:-2px 0;border-radius:4px}
+#preReset:hover,#preReset:active{opacity:1;color:var(--ink)}
+#preDlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
+#preDlg.on{display:flex}
+#preDlg .bx{background:#1A1F25;border:1px solid #2E363F;border-radius:16px;padding:20px 22px 18px;width:min(420px,100%);box-shadow:0 20px 60px #000c;color:var(--ink)}
+#preDlg h3{margin:0 0 8px;font-size:18px}
+#preDlg p{margin:0 0 16px;color:var(--dim);font-size:14px;line-height:1.45}
+#preDlg .bb{display:flex;gap:10px}#preDlg .bb button{flex:1;padding:12px;font-size:15px;font-weight:700;border-radius:10px}
+#preDlg .bb .del{background:#C62A22;border-color:#FF3A30;color:#fff}
 body.three .cam .rec{font-size:11px;padding:2px 8px 2px 6px}
 @media (max-height:560px){#recBtn{min-width:76px;padding:0 10px;font-size:12px}.rrow .go{min-width:118px;height:48px}}
 </style>
@@ -302,7 +312,7 @@ body.three .cam .rec{font-size:11px;padding:2px 8px 2px 6px}
       <div class="lcol">
         <div class="tabwrap"><button id="recBtn" class="off" type="button"><i></i>REC</button><div class="row tabs"><button class="tab on" data-t="ptz" data-i18n="tabCtl">Ovládanie</button><button class="tab" data-t="img" data-i18n="tabImg">Obraz</button><button id="setBtn" data-i18n-title="settings" aria-label="Nastavenia" title="Nastavenia">⚙︎</button></div></div>
         <div class="tp" data-t="ptz">
-          <div class="sec"><span data-i18n="presets">Presety</span> <span id="gpName" hidden></span><span data-i18n="presetsHint" id="preHint">podrž pre uloženie</span></div>
+          <div class="sec"><span class="preT"><span data-i18n="presets">Presety</span><button id="preReset" type="button" data-i18n="preReset">resetovať</button></span> <span id="gpName" hidden></span><span data-i18n="presetsHint" id="preHint">podrž pre uloženie</span></div>
           <div class="gw"><div class="grid3">
             <button class="pre" data-p="0"><span>1</span></button><button class="pre" data-p="1"><span>2</span></button><button class="pre" data-p="2"><span>3</span></button>
             <button class="pre" data-p="3"><span>4</span></button><button class="pre" data-p="4"><span>5</span></button><button class="pre" data-p="5"><span>6</span></button>
@@ -329,6 +339,7 @@ body.three .cam .rec{font-size:11px;padding:2px 8px 2px 6px}
     </div>
   </div>
 </div>
+<div id="preDlg"><div class="bx"><h3 id="preDlgT"></h3><p id="preDlgP"></p><div class="bb"><button type="button" id="preNo" data-i18n="preNo">Zrušiť</button><button type="button" class="del" id="preYes" data-i18n="preYes">Vymazať presety</button></div></div></div>
 <div id="recWin"><div class="bx"><div class="hd"><h3><i></i><span data-i18n="recTitle">Nahrávanie na kartu v kamere</span></h3><button class="x" id="recX" type="button" aria-label="Zavrieť">✕</button></div><div id="rrows"></div><div class="note" data-i18n="recNote">Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.</div></div></div>
 <div id="settings"><div class="box">
   <div class="shead"><h2 data-i18n="settings">Nastavenia</h2>
@@ -398,7 +409,7 @@ const NCAM=cfg.three?3:2;document.body.classList.toggle('three',cfg.three);docum
 if(!cfg.three)$('.cam[data-i="2"]').remove();
 // ---------- language (SK / EN) ----------
 const I18N={
- sk:{recTitle:'Nahrávanie na kartu v kamere',recPgm:'PROGRAM',recPvw:'NÁHĽAD',recBat:'batéria {n}',recNote:'Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.',recOn:'Nahráva · {n}',recReady:'Pripravená',recNoConn:'Kamera neodpovedá',recNoCard:'V kamere nie je karta',recNoCardShort:'Bez karty',recFull:'Karta je plná',recPrep:'Karta sa pripravuje…',recCardErr:'Chyba karty – skontroluj ju v kamere',recCardErrShort:'Chyba karty',recInsert:'Vlož microSD kartu do kamery',recFree:'microSD · {n} voľných z {t}',recLeft:'~{n} nahrávania',recSure:'stlač znova = ukončiť',recStarted:'Kamera {n}: nahrávanie spustené',recStopped:'Kamera {n}: nahrávanie ukončené',recFail:'Kamera {n}: príkaz na nahrávanie zlyhal',cam:'Kamera {n}',toButtons:'Prepnúť na tlačidlá',toJoy:'Prepnúť na joystick',tabCtl:'Ovládanie',tabImg:'Obraz',settings:'Nastavenia',
+ sk:{recTitle:'Nahrávanie na kartu v kamere',preReset:'resetovať',preResetT:'Vymazať presety kamery {n}?',preResetP:'Zmažú sa všetky uložené presety v kamere {n} aj ich náhľady v aplikácii. Kamera sa nepohne. Nedá sa to vrátiť späť.',preNo:'Zrušiť',preYes:'Vymazať presety',preResetDone:'Kamera {n}: presety vymazané',recPgm:'PROGRAM',recPvw:'NÁHĽAD',recBat:'batéria {n}',recNote:'Nahráva sa na microSD kartu priamo v kamere. Ukončenie: stlač STOP a potom ešte raz na potvrdenie.',recOn:'Nahráva · {n}',recReady:'Pripravená',recNoConn:'Kamera neodpovedá',recNoCard:'V kamere nie je karta',recNoCardShort:'Bez karty',recFull:'Karta je plná',recPrep:'Karta sa pripravuje…',recCardErr:'Chyba karty – skontroluj ju v kamere',recCardErrShort:'Chyba karty',recInsert:'Vlož microSD kartu do kamery',recFree:'microSD · {n} voľných z {t}',recLeft:'~{n} nahrávania',recSure:'stlač znova = ukončiť',recStarted:'Kamera {n}: nahrávanie spustené',recStopped:'Kamera {n}: nahrávanie ukončené',recFail:'Kamera {n}: príkaz na nahrávanie zlyhal',cam:'Kamera {n}',toButtons:'Prepnúť na tlačidlá',toJoy:'Prepnúť na joystick',tabCtl:'Ovládanie',tabImg:'Obraz',settings:'Nastavenia',
   presets:'Presety',presetsHint:'podrž pre uloženie',exposure:'Expozícia',aeAuto:'Auto',aeMan:'Manuál',tbPgm:'● KAMERA JE LIVE',tbPvw:'KAMERA V NÁHĽADE',gp:'Gamepad',gpOn:'Používam gamepad',gpNone:'🎮 gamepad nepripojený – stlač naň ľubovoľné tlačidlo',gpHelp:'A B X Y = presety · ľavá palička = pohyb · LT / RT alebo pravá palička ↑ ↓ = zoom · pravá palička ← → = rýchlosť · podrž A B X Y = uložiť preset · LB / RB = kamera · D-pad ← → = expozícia − / + · D-pad ↑ = AF-C, ↓ = MF · klik pravou paličkou = AF-S',upd:'Aktualizácie',updOn:'Kontrolovať aktualizácie (raz denne, len upozorní)',updCur:'Používaš verziu {n}',updNew:'Nová verzia {n}',updSkipped:'Verzia {n} preskočená',updNone:'Máš najnovšiu verziu',updChecking:'Overujem…',updOffline:'Nedá sa overiť, bez internetu?',updOff:'Kontrola je vypnutá',updNow:'Skontrolovať teraz',updGo:'Aktualizovať',updSkip:'Preskočiť túto verziu',updBridge:'Aktualizuj PTZ Bridge na počítači, z ktorého je ovládač otvorený.',updDl:'Sťahujem aktualizáciu… {n}',updPerm:'Povoľ inštaláciu aplikácií pre PTZ OBSBOT Controller, vráť sa a ťukni znova na Aktualizovať.',updConfirm:'Potvrď aktualizáciu v okne Androidu.',updErr:'Aktualizácia zlyhala: {n}',
   tracking:'Sledovanie',trk1:'1 osoba',trkG:'Skupina',trkOff:'Vypnúť sledovanie',focus:'Ostrenie',fOne:'Zaostriť',fOneTitle:'Zaostriť raz a podržať',
   near:'− Blízko',far:'Ďaleko +',afOnce:'AF jednorazovo',speed:'Rýchlosť pohybu a zoomu',wb:'Vyváženie bielej',warmer:'Teplejšie −100K',cooler:'Studenšie +100K',
@@ -417,7 +428,7 @@ const I18N={
   rCamDown:'Kamera {n} neodpovedá',rCamDownD:'Na {p} nikto neodpovedá. Skontroluj napájanie, kábel a IP adresu.',rCamOk:'Kamera {n} pripojená',rCamOkD:'{p} · obraz {f} fps',
   rCamNoVid:'Kamera {n}: ovládanie ide, obraz nie',rCamNoVidCodec:'Tento prehliadač nevie zobraziť obraz (H.265).',rCamNoVidSecure:'Prehliadač púšťa dekodér videa len na zabezpečenej adrese. Na tomto počítači otvor http://localhost:8080.',rCamNoVidAndroid:'Chrome púšťa dekodér videa len na zabezpečenej adrese. Otvor chrome://flags/#unsafely-treat-insecure-origin-as-secure, vlož {n}, zapni Enabled a daj Relaunch.',
   rCamNoVidBusy:'Kamera púšťa náhľad len jednému zariadeniu – zatvor jej Web UI alebo iný tablet.',rCamNoApi:'Kamera {n}: obraz ide, ovládanie nie',rCamNoApiD:'Ovládanie na {p} neodpovedá.',rCamConn:'Kamera {n}: pripájam…',allOk:'Všetko pripojené'},
- en:{recTitle:'Recording to the camera card',recPgm:'PROGRAM',recPvw:'PREVIEW',recBat:'battery {n}',recNote:'Records to the microSD card inside the camera. To stop: press STOP, then press it again to confirm.',recOn:'Recording · {n}',recReady:'Ready',recNoConn:'Camera not responding',recNoCard:'No card in the camera',recNoCardShort:'No card',recFull:'Card is full',recPrep:'Card is getting ready…',recCardErr:'Card error – check it in the camera',recCardErrShort:'Card error',recInsert:'Insert a microSD card into the camera',recFree:'microSD · {n} free of {t}',recLeft:'~{n} of recording',recSure:'press again = stop',recStarted:'Camera {n}: recording started',recStopped:'Camera {n}: recording stopped',recFail:'Camera {n}: recording command failed',cam:'Camera {n}',toButtons:'Switch to buttons',toJoy:'Switch to joystick',tabCtl:'Control',tabImg:'Image',settings:'Settings',
+ en:{recTitle:'Recording to the camera card',preReset:'reset',preResetT:'Delete presets of camera {n}?',preResetP:'All presets saved in camera {n} and their thumbnails in the app will be deleted. The camera will not move. This cannot be undone.',preNo:'Cancel',preYes:'Delete presets',preResetDone:'Camera {n}: presets deleted',recPgm:'PROGRAM',recPvw:'PREVIEW',recBat:'battery {n}',recNote:'Records to the microSD card inside the camera. To stop: press STOP, then press it again to confirm.',recOn:'Recording · {n}',recReady:'Ready',recNoConn:'Camera not responding',recNoCard:'No card in the camera',recNoCardShort:'No card',recFull:'Card is full',recPrep:'Card is getting ready…',recCardErr:'Card error – check it in the camera',recCardErrShort:'Card error',recInsert:'Insert a microSD card into the camera',recFree:'microSD · {n} free of {t}',recLeft:'~{n} of recording',recSure:'press again = stop',recStarted:'Camera {n}: recording started',recStopped:'Camera {n}: recording stopped',recFail:'Camera {n}: recording command failed',cam:'Camera {n}',toButtons:'Switch to buttons',toJoy:'Switch to joystick',tabCtl:'Control',tabImg:'Image',settings:'Settings',
   presets:'Presets',presetsHint:'hold to save',exposure:'Exposure',aeAuto:'Auto',aeMan:'Manual',tbPgm:'● CAMERA IS LIVE',tbPvw:'CAMERA IN PREVIEW',gp:'Gamepad',gpOn:'Use a gamepad',gpNone:'🎮 no gamepad – press any button on it',gpHelp:'A B X Y = presets · left stick = pan/tilt · LT / RT or right stick ↑ ↓ = zoom · right stick ← → = speed · hold A B X Y = save preset · LB / RB = camera · D-pad ← → = exposure − / + · D-pad ↑ = AF-C, ↓ = MF · right stick click = AF-S',upd:'Updates',updOn:'Check for updates (once a day, notify only)',updCur:'You have version {n}',updNew:'New version {n}',updSkipped:'Version {n} skipped',updNone:'You are up to date',updChecking:'Checking…',updOffline:'Cannot check, no internet?',updOff:'Checking is off',updNow:'Check now',updGo:'Update',updSkip:'Skip this version',updBridge:'Update PTZ Bridge on the computer this controller is opened from.',updDl:'Downloading update… {n}',updPerm:'Allow PTZ OBSBOT Controller to install apps, come back and tap Update again.',updConfirm:'Confirm the update in the Android dialog.',updErr:'Update failed: {n}',
   tracking:'Tracking',trk1:'1 person',trkG:'Group',trkOff:'Stop tracking',focus:'Focus',fOne:'Focus once',fOneTitle:'Focus once and hold',
   near:'− Near',far:'Far +',afOnce:'AF once',speed:'Pan, tilt & zoom speed',wb:'White balance',warmer:'Warmer −100K',cooler:'Cooler +100K',
@@ -693,6 +704,17 @@ function holdZoom(btn,d){
   btn.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>zoomStop()));
 }
 holdZoom($('#zin'),1);holdZoom($('#zout'),-1);
+
+
+// preset reset: deletes the presets in the active camera + local thumbnails (with confirmation)
+let preResetCam=0;
+$('#preReset').onclick=e=>{e.stopPropagation();preResetCam=active;$('#preDlgT').textContent=tr('preResetT',{n:active+1});$('#preDlgP').textContent=tr('preResetP',{n:active+1});$('#preDlg').classList.add('on')};
+$('#preNo').onclick=()=>$('#preDlg').classList.remove('on');
+$('#preDlg').addEventListener('click',e=>{if(e.target.id==='preDlg')$('#preDlg').classList.remove('on')});
+$('#preYes').onclick=async()=>{const i=preResetCam;$('#preDlg').classList.remove('on');
+  const n=$$('.pre').length;for(let id=0;id<n;id++){try{localStorage.removeItem('ptz_'+thumbKey(i,id))}catch(e){}}
+  for(let id=0;id<n;id++)await api(i,'PUT','ptz/preset',{operation:'delete',id});
+  renderPresets();log(tr('preResetDone',{n:i+1}))};
 
 // presets: tap = call, hold 1s = save (+ thumbnail from preview)
 const thumbKey=(i,id)=>'thumb_'+cfg.ips[i]+'_'+id;
